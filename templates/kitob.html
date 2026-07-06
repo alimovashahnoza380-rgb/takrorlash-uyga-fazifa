@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Yangi kitob qo'shish</h2>
+    <form method="POST">
+        {% csrf_block %}
+        <input type="text" name="nomi" placeholder="Kitob nomi" required><br><br>
+        <input type="number" name="varoqlar_soni" placeholder="Sahifalar soni" required><br><br>
+        <button type="submit">Qo'shish</button>
+    </form>
+
+    <h2>Kitoblar ro'yxati</h2>
+    <ul>
+        {% for k in kitoblar %}
+            <li>{{ k.nomi }} - {{ k.varoqlar_soni }} bet
+                <a href="{% url 'delete_kitob' k.id %}">O'chirish</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

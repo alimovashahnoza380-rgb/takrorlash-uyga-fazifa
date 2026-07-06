@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Yangi mahsulot qo'shish</h2>
+    <form method="POST">
+        {% csrf_block %}
+        <input type="text" name="title" placeholder="Sarlavha" required><br><br>
+        <input type="number" name="price" placeholder="Narxi" required><br><br>
+        <textarea name="info" placeholder="Batafsil ma'lumot" required></textarea><br><br>
+        <button type="submit">Qo'shish</button>
+    </form>
+
+    <h2>Mahsulotlar ro'yxati</h2>
+    <ul>
+        {% for m in maxsulotlar %}
+            <li><strong>{{ m.title }}</strong> - {{ m.price }} so'm <br> Ta'rif: {{ m.info }}
+                <a href="{% url 'delete_maxsulot' m.id %}">O'chirish</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

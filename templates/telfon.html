@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Yangi telefon qo'shish</h2>
+    <form method="POST">
+        {% csrf_block %}
+        <input type="text" name="nomi" placeholder="Nomi" required><br><br>
+        <input type="number" name="narxi" placeholder="Narxi" required><br><br>
+        <label><input type="checkbox" name="is_active" checked> Aktivmi?</label><br><br>
+        <button type="submit">Qo'shish</button>
+    </form>
+
+    <h2>Telefonlar ro'yxati</h2>
+    <ul>
+        {% for t in telefonlar %}
+            <li>{{ t.nomi }} - {{ t.narxi }} so'm (Aktiv: {{ t.is_active }}) 
+                <a href="{% url 'delete_telefon' t.id %}">O'chirish</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

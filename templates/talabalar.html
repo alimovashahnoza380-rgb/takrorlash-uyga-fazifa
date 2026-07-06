@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Yangi talaba qo'shish</h2>
+    <form method="POST">
+        {% csrf_block %}
+        <input type="text" name="ismi" placeholder="Ismi" required><br><br>
+        <input type="number" name="yoshi" placeholder="Yoshi" required><br><br>
+        <button type="submit">Qo'shish</button>
+    </form>
+
+    <h2>Talabalar ro'yxati</h2>
+    <ul>
+        {% for t in talabalar %}
+            <li>{{ t.ismi }} - {{ t.yoshi }} yosh (Qo'shildi: {{ t.created_at|date:"Y-m-d" }}) 
+                <a href="{% url 'delete_talaba' t.id %}">O'chirish</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
