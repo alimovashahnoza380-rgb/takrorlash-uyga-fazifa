@@ -9,4 +9,4 @@ class Telefon(models.Model):
     is_active = models.BooleanField(default=True)
 
     def __str__(self):
-        return self.nomi
+        return f"{self.nomi}"

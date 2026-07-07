@@ -8,7 +8,7 @@
 <body>
     <h2>Yangi mahsulot qo'shish</h2>
     <form method="POST">
-        {% csrf_block %}
+        {% csrf_token %}
         <input type="text" name="title" placeholder="Sarlavha" required><br><br>
         <input type="number" name="price" placeholder="Narxi" required><br><br>
         <textarea name="info" placeholder="Batafsil ma'lumot" required></textarea><br><br>
